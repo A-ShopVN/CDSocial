@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#f2f2f7"> 
+    <title>CD Social | Mạng xã hội</title>
+
+    <meta property="og:title" content="CD Social | Mạng xã hội của chúng ta">
+    <meta property="og:description" content="Nơi chia sẻ khoảnh khắc, kết nối bạn bè và thảo luận trong các nhóm thú vị.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3128/3128304.png" type="image/png">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="page-loader">CD Social</div>
+
+    <nav class="navbar" id="top-navbar" style="display: none;">
+        <div class="nav-left" style="position: relative;">
+            <div class="logo" onclick="switchView('feed')">CD</div>
+            <div class="search-bar">🔍 <input type="text" id="global-search-input" placeholder="Tìm ID, Tên, Nhóm..." autocomplete="off"></div>
+            <div id="search-dropdown" class="search-dropdown" style="display:none;"></div>
+        </div>
+        <div class="nav-center">
+            <div class="nav-tab active" id="nav-btn-feed" onclick="switchView('feed')">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            </div>
+            <div class="nav-tab" id="nav-btn-friends" onclick="switchView('friends')">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <div class="nav-tab" id="nav-btn-groups" onclick="switchView('groups')">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="icon-btn" onclick="openPostModal()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+            <div class="icon-btn" onclick="toggleMessenger()" style="position: relative;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.34 2 1.75 6.16 1.75 11.25c0 2.92 1.54 5.51 3.91 7.19.18.13.29.33.29.54v2.71c0 .35.38.56.68.38l3.18-1.92c.22-.13.48-.18.73-.15 1.14.15 2.33.24 3.56.24 5.66 0 10.25-4.16 10.25-9.25S17.66 2 12 2z"/></svg>
+                <span id="msg-badge" class="badge" style="display:none;">0</span>
+            </div>
+            <div class="avatar" id="global-nav-avatar" onclick="switchView('profile')"></div>
+        </div>
+    </nav>
+
+    <div class="messenger-panel" id="messenger-panel">
+        <div class="msg-header"><h2>Tin nhắn</h2><div class="msg-close" onclick="toggleMessenger()">✕</div></div>
+        <div class="msg-list" id="messenger-list"><div style="padding:20px; text-align:center; color:var(--text-muted);">Đang tải...</div></div>
+    </div>
+
+    <div class="floating-chat" id="chat-window">
+        <div class="chat-header">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <div class="avatar" id="chat-friend-avatar" style="width:34px; height:34px; border:none;"></div>
+                <div id="chat-friend-name">Tên bạn bè</div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <div class="chat-close-btn" style="background:transparent; font-size:18px;" onclick="openChatSettings()" title="Tùy chỉnh">🎨</div>
+                <div class="chat-close-btn" onclick="closeChat()">✕</div>
+            </div>
+        </div>
+        
+        <div class="chat-messages" id="chat-messages"></div>
+        
+        <div class="reply-input-banner" id="reply-banner">
+            <div style="overflow: hidden; flex:1;">
+                <div style="font-weight:700; color:var(--primary); margin-bottom: 2px;" id="reply-banner-name">Đang trả lời...</div>
+                <div style="color:var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px;" id="reply-banner-text">Nội dung</div>
+            </div>
+            <div style="cursor:pointer; font-weight:bold; padding: 5px; color: #8e8e93;" onclick="cancelReply()">✕</div>
+        </div>
+        
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Tin nhắn..." autocomplete="off" onkeypress="if(event.key === 'Enter') sendMessage()">
+            <div class="chat-send" id="chat-send-btn" onclick="sendMessage()">Gửi</div>
+        </div>
+    </div>
+
+    <div id="view-feed" class="view-section active">
+        <aside class="feed-left">
+            <div class="menu-item" onclick="switchView('profile')">
+                <div class="avatar" id="feed-sidebar-avatar" style="width:40px; height:40px;"></div>
+                <span id="feed-current-user-name" style="font-size: 17px;">Tên</span>
+            </div>
+            <div class="menu-item" onclick="switchView('friends')"><div class="menu-icon">👥</div> Bạn bè</div>
+            <div class="menu-item" onclick="switchView('groups')"><div class="menu-icon">🎛️</div> Nhóm</div>
+            <div class="menu-item" id="feed-btn-liked" onclick="filterFeed('liked')"><div class="menu-icon">❤️</div> Đã thích</div>
+            
+            <div style="height:1px; background:var(--border-color); margin:15px 0;"></div>
+            <div id="feed-left-joined-groups" style="display:flex; flex-direction:column; gap:5px; margin-bottom: 15px;">
+            </div>
+            
+            <div style="height:1px; background:var(--border-color); margin:15px 0;"></div>
+            <div class="menu-item" style="color:var(--danger);" onclick="handleLogout()"><div class="menu-icon" style="background:rgba(255,59,48,0.1); color:var(--danger);">🚪</div> Đăng xuất</div>
+        </aside>
+
+        <main class="feed-main">
+            <div class="card create-post" onclick="openPostModal()">
+                <div class="avatar" id="feed-post-avatar"></div>
+                <div class="create-input">Có điều gì mới không?</div>
+                <div style="color:var(--text-muted);"><svg width="24" height="24" viewBox="0 0 24 24" fill="#34c759"><path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm4 5a2 2 0 100-4 2 2 0 000 4zm-2 7h12v-2l-4-4-3 3-2-2-3 3v2z"/></svg></div>
+            </div>
+            <div id="feed-posts-container"><div class="card" style="padding:40px; text-align:center;">Đang tải...</div></div>
+        </main>
+
+        <aside class="feed-right">
+            <h3 style="font-size: 16px; color: var(--text-muted); margin-bottom: 15px; padding-left:12px;">Người liên hệ</h3>
+            <div id="feed-contacts-list"></div>
+        </aside>
+    </div>
+
+    <div id="view-groups" class="view-section">
+        <div id="groups-list-screen" class="groups-grid-container">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+                <h1 style="font-size:24px;">Nhóm của bạn</h1>
+                <button class="btn-main" onclick="createNewGroup()">+ Tạo nhóm mới</button>
+            </div>
+            
+            <h3 style="font-size: 16px; color: var(--text-muted); margin-bottom: 10px;">Nhóm bạn quản lý & tham gia</h3>
+            <div id="my-groups-grid" class="groups-grid"></div>
+            
+            <div style="height:1px; background:var(--border-color); margin:30px 0;"></div>
+            
+            <h3 style="font-size: 16px; color: var(--text-muted); margin-bottom: 10px;">Khám phá nhóm mới</h3>
+            <div id="discover-groups-grid" class="groups-grid"></div>
+        </div>
+
+        <div id="single-group-screen" style="display: none; width: 100%; flex-direction: column;">
+        </div>
+    </div>
+
+    <div id="view-friends" class="view-section">
+        <aside class="friends-sidebar">
+            <h1 style="margin-bottom: 20px; font-size:24px;">Bạn bè</h1>
+            <div class="menu-item active" id="tab-suggestions" onclick="switchFriendTab('suggestions', 'Gợi ý kết bạn')"><div class="menu-icon">👋</div> Gợi ý kết bạn</div>
+            <div class="menu-item" id="tab-requests" onclick="switchFriendTab('requests', 'Lời mời kết bạn')"><div class="menu-icon">🔔</div> Lời mời</div>
+            <div class="menu-item" id="tab-all" onclick="switchFriendTab('all', 'Tất cả bạn bè')"><div class="menu-icon">👥</div> Tất cả bạn bè</div>
+        </aside>
+
+        <main class="friends-main">
+            <div style="display:flex; gap:10px; margin-bottom:20px; overflow-x:auto; padding: 10px; display:none;" class="mobile-only-tabs">
+                <button class="btn-sub active" id="tab-suggestions-btn" onclick="switchFriendTab('suggestions', 'Gợi ý kết bạn')">Gợi ý</button>
+                <button class="btn-sub" id="tab-requests-btn" onclick="switchFriendTab('requests', 'Lời mời kết bạn')">Lời mời</button>
+                <button class="btn-sub" id="tab-all-btn" onclick="switchFriendTab('all', 'Tất cả bạn bè')">Bạn bè</button>
+            </div>
+            <h2 id="friend-section-title" style="margin-bottom: 10px; font-size:22px;">Gợi ý kết bạn</h2>
+            <div id="friends-grid-suggestions" class="friends-grid"></div>
+            <div id="friends-grid-requests" class="friends-grid" style="display: none;"></div>
+            <div id="friends-grid-all" class="friends-grid" style="display: none;"></div>
+        </main>
+    </div>
+
+    <div id="view-profile" class="view-section">
+        <div class="profile-header">
+            <div class="cover-photo" id="profile-cover" style="cursor:pointer;" onclick="viewProfileImage('cover')">
+                <button class="btn-edit-cover" id="btn-profile-edit-cover" onclick="event.stopPropagation(); editProfileField('coverUrl', 'Dán link ảnh bìa')">Sửa ảnh bìa</button>
+            </div>
+            <div class="profile-info">
+                <div class="profile-avatar" id="profile-main-avatar" style="cursor:pointer;" onclick="viewProfileImage('avatar')">
+                    <div class="btn-edit-avatar" id="btn-profile-edit-avatar" onclick="event.stopPropagation(); editProfileField('avatarUrl', 'Dán link ảnh đại diện')">📷</div>
+                </div>
+                <div class="profile-text">
+                    <h1 id="profile-name">Đang tải...</h1>
+                    <div style="font-size:14px; font-weight:600; color:var(--primary); margin-bottom: 4px; background: rgba(0, 122, 255, 0.1); padding: 4px 10px; border-radius: 8px; display: inline-block; cursor:pointer;" title="Nhấn để copy" onclick="copyUserCode()" id="profile-id-text">ID: Đang tải...</div>
+                    <div style="font-weight:600; color:var(--text-muted);" id="profile-friend-count">0 bạn bè</div>
+                </div>
+                <div class="profile-action-area" id="profile-actions-area">
+                    <button class="btn-main" id="btn-profile-edit-name">Chỉnh sửa thông tin</button>
+                </div>
+            </div>
+            <div class="profile-tabs">
+                <div class="p-tab active" onclick="switchProfileTab('posts', this)">Bài viết</div>
+                <div class="p-tab" onclick="switchProfileTab('about', this)">Giới thiệu</div>
+                <div class="p-tab" onclick="switchProfileTab('friends', this)">Bạn bè</div>
+                <div class="p-tab" onclick="switchProfileTab('settings', this)">⚙️ Cài đặt</div>
+            </div>
+        </div>
+
+        <div class="profile-body">
+            <div id="ptab-posts" class="p-content active">
+                <div class="p-left">
+                    <div class="card" style="padding: 20px;">
+                        <h3 style="margin-bottom: 15px;">Giới thiệu</h3>
+                        <p id="profile-bio-text" style="font-size:15px; white-space: pre-wrap; text-align:center; margin-bottom:15px; word-break: break-all; overflow-wrap: break-word;">Chưa có tiểu sử.</p>
+                        <button class="btn-sub" style="width:100%;" id="btn-profile-edit-bio" onclick="editProfileField('bio', 'Nhập tiểu sử')">Thêm tiểu sử</button>
+                    </div>
+                </div>
+                <div class="p-right">
+                    <div class="card create-post" id="profile-create-post-box" onclick="openPostModal()" style="padding: 15px;">
+                        <div class="avatar" id="profile-small-avatar"></div>
+                        <div class="create-input">Đăng bài viết mới...</div>
+                    </div>
+                    <div id="profile-posts-container"><div class="card" style="padding:40px; text-align:center;">Đang tải...</div></div>
+                </div>
+            </div>
+
+            <div id="ptab-about" class="p-content">
+                <div class="card" style="width:100%; display:flex; min-height: 400px; padding:0;">
+                    <div style="width:30%; border-right:1px solid var(--border-color); padding:20px;">
+                        <h2 style="margin-bottom: 20px;">Giới thiệu</h2>
+                        <div class="menu-item active">Tổng quan</div>
+                    </div>
+                    <div style="flex:1; padding:30px;">
+                        <div class="about-row">
+                            <div class="about-icon">💼</div>
+                            <div style="flex:1;">
+                                <h4 style="color:var(--text-muted); font-size:14px; margin-bottom:5px;">Học vấn & Công việc</h4>
+                                <div id="profile-txt-work" style="font-size:16px; font-weight:500;">Chưa có thông tin</div>
+                            </div>
+                            <button id="btn-profile-edit-work" style="background:none; color:var(--primary); font-weight:600;" onclick="editProfileField('work_edu', 'Công việc / Học vấn')">Sửa</button>
+                        </div>
+                        <div style="height:1px; background:var(--border-color); margin:20px 0;"></div>
+                        <div class="about-row">
+                            <div class="about-icon">🏠</div>
+                            <div style="flex:1;">
+                                <h4 style="color:var(--text-muted); font-size:14px; margin-bottom:5px;">Nơi từng sống</h4>
+                                <div id="profile-txt-places" style="font-size:16px; font-weight:500;">Chưa có thông tin</div>
+                            </div>
+                            <button id="btn-profile-edit-places" style="background:none; color:var(--primary); font-weight:600;" onclick="editProfileField('places_lived', 'Nơi từng sống')">Sửa</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ptab-friends" class="p-content">
+                <div class="card" style="width:100%; padding:24px;">
+                    <h2 style="margin-bottom: 20px;">Bạn bè</h2>
+                    <div id="profile-friends-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px;"></div>
+                </div>
+            </div>
+
+            <div id="ptab-settings" class="p-content">
+                <div class="card" style="width:100%; padding:24px;">
+                    <h2 style="margin-bottom: 20px;">Cài đặt Tài khoản</h2>
+                    
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:15px 0; border-bottom:1px solid var(--border-color);">
+                        <div style="font-weight:500; font-size:16px;">Đổi ảnh đại diện</div>
+                        <button class="btn-sub" onclick="editProfileField('avatarUrl', 'Dán link ảnh đại diện')">Chỉnh sửa</button>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:15px 0; border-bottom:1px solid var(--border-color);">
+                        <div style="font-weight:500; font-size:16px;">Đổi ảnh bìa</div>
+                        <button class="btn-sub" onclick="editProfileField('coverUrl', 'Dán link ảnh bìa')">Chỉnh sửa</button>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:15px 0; border-bottom:1px solid var(--border-color);">
+                        <div style="font-weight:500; font-size:16px;">Đổi mật khẩu</div>
+                        <button class="btn-sub" onclick="changePassword()">Chỉnh sửa</button>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:15px 0;">
+                        <div style="font-weight:500; font-size:16px; color:var(--danger);">Đăng xuất</div>
+                        <button class="btn-danger" onclick="handleLogout()">Đăng xuất</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-single-post" class="view-section">
+        <main class="feed-main">
+            <div style="margin-bottom: 15px;">
+                <button class="btn-sub" onclick="switchView('feed')">
+                    ❮ Quay lại Bảng tin
+                </button>
+            </div>
+            <div id="single-post-container">
+                <div class="card" style="padding:40px; text-align:center;">Đang tải bài viết...</div>
+            </div>
+        </main>
+    </div>
+
+    <div class="bottom-tab-bar" id="mobile-bottom-tab">
+        <div class="bot-tab-item active" id="bot-btn-feed" onclick="switchView('feed')"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
+        <div class="bot-tab-item" id="bot-btn-friends" onclick="switchView('friends')"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg></div>
+        <div class="bot-tab-item" onclick="openPostModal()"><div style="background:var(--primary); width:40px; height:40px; border-radius:20px; display:flex; justify-content:center; align-items:center; color:white;"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div></div>
+        
+        <div class="bot-tab-item" id="bot-btn-groups" onclick="switchView('groups')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg></div>
+        
+        <div class="bot-tab-item" id="bot-btn-profile" onclick="switchView('profile')"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>

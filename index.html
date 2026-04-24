@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CD Social | Đăng nhập</title>
+    <meta property="og:title" content="CD Social | Mạng xã hội của chúng ta">
+    <meta property="og:description" content="Nơi chia sẻ khoảnh khắc, kết nối bạn bè và thảo luận trong các nhóm thú vị.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3128/3128304.png" type="image/png">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        /* === APPLE SYSTEM TYPOGRAPHY & RESET === */
+        :root {
+            --apple-blue: #0071e3;
+            --apple-blue-hover: #0077ED;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-blur: blur(40px) saturate(180%);
+            --text-main: #1d1d1f;
+            --text-secondary: #86868b;
+        }
+
+        * { 
+            box-sizing: border-box; margin: 0; padding: 0; 
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* === MESH GRADIENT BACKGROUND === */
+        body { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            background-color: (var(--glass-bg));
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%), 
+                radial-gradient(at 0% 100%, hsla(22,100%,77%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 100%, hsla(242,100%,70%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, hsla(284,100%,73%,1) 0, transparent 50%);
+            background-size: 200% 200%;
+            animation: moveGradient 15s ease-in-out infinite alternate;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        @keyframes moveGradient {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+            100% { background-position: 0% 100%; }
+        }
+
+        .main-container { 
+            display: flex; 
+            width: 100%; 
+            max-width: 1100px; 
+            margin: 0 auto; 
+            padding: 40px;
+            align-items: center;
+            gap: 60px;
+            z-index: 10;
+        }
+
+        /* === BÊN TRÁI: HOME / GIỚI THIỆU THU HÚT (3D) === */
+        .brand-section {
+            flex: 1.2; color: white; display: flex; flex-direction: column; justify-content: center;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.15); animation: fadeUp 1s ease-out forwards; opacity: 0; transform: translateY(20px);
+        }
+
+        .hero-visuals {
+            position: relative; margin-bottom: 40px; display: flex; align-items: center; width: fit-content;
+        }
+
+        .glass-orb {
+            width: 130px; height: 130px; border-radius: 50%;
+            background: radial-gradient(110% 110% at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0.1) 70%, transparent);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.7);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2), inset 0 0 40px rgba(255,255,255,0.5), inset 20px 20px 40px rgba(255,255,255,0.8);
+            display: flex; justify-content: center; align-items: center;
+            animation: floatOrb 6s ease-in-out infinite alternate; z-index: 2;
+        }
+
+        .glass-orb svg { width: 55px; height: 55px; color: var(--apple-blue); filter: drop-shadow(0 4px 6px rgba(0,113,227,0.3)); }
+
+        .floating-badge {
+            position: absolute; background: rgba(255, 255, 255, 0.25); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5); padding: 10px 20px; border-radius: 30px;
+            display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 600; font-size: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); z-index: 3; white-space: nowrap;
+        }
+
+        .floating-badge svg { width: 18px; height: 18px; color: #fff; }
+        .badge-1 { top: -10px; left: 100px; animation: floatBadge 5s ease-in-out infinite alternate; }
+        .badge-2 { bottom: -15px; left: -30px; animation: floatBadge 7s ease-in-out infinite alternate-reverse; background: rgba(0, 113, 227, 0.6); border-color: rgba(255,255,255,0.3); }
+
+        @keyframes floatOrb { 0% { transform: translateY(0) scale(1); } 100% { transform: translateY(-15px) scale(1.02); } }
+        @keyframes floatBadge { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(-10px) rotate(2deg); } }
+
+        .brand-section h1 { font-size: 5rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; margin-bottom: 20px; }
+        .brand-section h1 span { background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.6)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .brand-section p { font-size: 1.35rem; font-weight: 400; line-height: 1.5; color: rgba(255, 255, 255, 0.95); max-width: 95%; }
+
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* === BÊN PHẢI: ULTRA FROSTED GLASS CARD === */
+        .auth-section { flex: 1; width: 100%; max-width: 440px; animation: fadeUp 1.2s ease-out forwards; opacity: 0; transform: translateY(20px); }
+        
+        .auth-card {
+            background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+            border: 1.5px solid var(--glass-border); border-radius: 32px; padding: 45px 35px 35px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255,255,255,0.8);
+            text-align: center; position: relative; overflow: hidden; transition: 0.3s;
+        }
+
+        /* === NÚT QUAY LẠI === */
+        .btn-back {
+            position: absolute; top: 25px; left: 25px; display: flex; align-items: center; gap: 5px;
+            color: var(--apple-blue); font-weight: 600; font-size: 16px; cursor: pointer; transition: 0.2s; opacity: 0; visibility: hidden; transform: translateX(-10px);
+        }
+        .btn-back.show { opacity: 1; visibility: visible; transform: translateX(0); }
+        .btn-back:hover { opacity: 0.7; }
+        .btn-back svg { width: 20px; height: 20px; }
+
+        .auth-icon-top {
+            width: 64px; height: 64px; background: linear-gradient(135deg, #ffffff, #e6e6e6); border-radius: 50%;
+            margin: 0 auto 20px; display: flex; justify-content: center; align-items: center; box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        .auth-icon-top svg { width: 32px; height: 32px; color: var(--apple-blue); }
+        .auth-card h2 { font-size: 1.8rem; color: var(--text-main); margin-bottom: 25px; font-weight: 600; letter-spacing: -0.02em; }
+
+        /* === INPUTS === */
+        .input-group { margin-bottom: 16px; position: relative; text-align: left; }
+        .input-group input {
+            width: 100%; padding: 18px 20px; border-radius: 18px;
+            background: rgba(255, 255, 255, 0.6); border: 1px solid rgba(255, 255, 255, 0.8);
+            font-size: 17px; outline: none; color: var(--text-main); transition: all 0.3s ease;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .input-group input::placeholder { color: var(--text-secondary); font-weight: 400; }
+        .input-group input:focus { background: rgba(255, 255, 255, 0.9); border-color: var(--apple-blue); box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15); }
+        .input-group input:disabled { opacity: 0.6; cursor: not-allowed; }
+        
+        .password-hint { font-size: 13px; margin-top: 6px; display: none; padding-left: 10px; font-weight: 500; }
+        .hint-weak { color: #ff3b30; } .hint-strong { color: #34c759; } 
+        .register-only { display: none; }
+
+        /* Khung OTP Email riêng biệt */
+        .otp-section { display: none; animation: fadeUp 0.4s ease forwards; }
+        #email-otp {
+            letter-spacing: 8px; text-align: center; font-weight: 700; font-size: 20px;
+            background: rgba(255,255,255,0.9); border-color: var(--apple-blue);
+        }
+
+        /* === BUTTONS === */
+        .btn {
+            width: 100%; padding: 18px; border: none; border-radius: 18px; font-size: 17px; font-weight: 600; 
+            cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+        .btn-primary { background: var(--apple-blue); color: white; margin-top: 10px; box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3); }
+        .btn-primary:hover { background: var(--apple-blue-hover); transform: scale(0.98); }
+        .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+        
+        .btn-google { background: rgba(255,255,255,0.8); color: var(--text-main); border: 1px solid rgba(255,255,255,0.9); margin-top: 16px; backdrop-filter: blur(10px); }
+        .btn-google:hover { background: white; transform: scale(0.98); }
+
+        .forgot-password { display: inline-block; text-align: center; margin-top: 15px; margin-bottom: 5px; font-size: 15px; color: var(--apple-blue); cursor: pointer; font-weight: 500; }
+        .forgot-password:hover { text-decoration: underline; }
+
+        .divider { display: flex; align-items: center; text-align: center; margin: 24px 0; color: var(--text-secondary); font-size: 14px; font-weight: 500; }
+        .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid rgba(0,0,0,0.1); }
+        .divider:not(:empty)::before { margin-right: 1em; } .divider:not(:empty)::after { margin-left: 1em; }
+
+        .toggle-container { margin-top: 10px; font-size: 15px; color: var(--text-main); }
+        .toggle-container span { color: var(--apple-blue); font-weight: 600; cursor: pointer; }
+        .toggle-container span:hover { text-decoration: underline; }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 900px) {
+            body { align-items: flex-start; overflow-y: auto;}
+            .main-container { flex-direction: column; padding: 30px 20px; gap: 40px; }
+            .brand-section { text-align: center; margin-top: 20px; align-items: center;}
+            .hero-visuals { justify-content: center; transform: scale(0.9); margin-bottom: 25px; }
+            .badge-1 { left: 80px; }
+            .brand-section h1 { font-size: 3.5rem; }
+            .auth-card { padding: 45px 25px 30px; border-radius: 28px; }
+        }
+
+        /* Tùy chỉnh SweetAlert2 chuẩn iOS */
+        div:where(.swal2-container) div:where(.swal2-popup) {
+            border-radius: 24px !important; background: rgba(255, 255, 255, 0.85) !important;
+            backdrop-filter: blur(20px) !important; box-shadow: 0 20px 40px rgba(0,0,0,0.2) !important;
+            color: #1d1d1f !important; font-family: -apple-system, sans-serif !important;
+        }
+        div:where(.swal2-container) button:where(.swal2-styled).swal2-confirm {
+            border-radius: 14px !important; background-color: var(--apple-blue) !important; font-weight: 600 !important;
+        }
+
+
+        .swal2-success-circular-line-left{
+            display: none;
+        }
+        .swal2-success-circular-line-right{
+            display: none;
+        }
+        .swal2-success-fix{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="brand-section">
+            <div class="hero-visuals">
+                <div class="glass-orb">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                </div>
+                <div class="floating-badge badge-1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    Nhanh & Mượt mà
+                </div>
+                <div class="floating-badge badge-2">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    Bảo mật tuyệt đối
+                </div>
+            </div>
+            
+            <h1><span>CD Social.</span><br>Vượt mọi giới hạn.</h1>
+            <p>Mạng xã hội thế hệ mới mang DNA thiết kế tối giản. Khám phá, kết nối và chia sẻ trong một không gian nguyên bản dành riêng cho bạn.</p>
+        </div>
+
+        <div class="auth-section">
+            <div class="auth-card">
+                
+                <div class="btn-back" id="btn-back-login">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    Quay lại
+                </div>
+
+                <div class="auth-icon-top" id="header-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+
+                <h2 id="form-title">Đăng nhập tài khoản</h2>
+                
+                <div id="email-auth-wrapper">
+                    <div id="form-details">
+                        <div class="input-group">
+                            <input type="email" id="email" placeholder="Email của bạn" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="password" placeholder="Mật khẩu" required>
+                            <div id="password-strength" class="password-hint"></div>
+                        </div>
+                        <div class="input-group register-only">
+                            <input type="password" id="confirm-password" placeholder="Xác nhận lại mật khẩu">
+                            <div id="match-hint" class="password-hint"></div>
+                        </div>
+                    </div>
+
+                    <div class="input-group otp-section" id="otp-group">
+                        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500;">Mã 6 số đã được gửi tới Email của bạn:</p>
+                        <input type="text" id="email-otp" placeholder="000000" maxlength="6" required autocomplete="off">
+                    </div>
+
+                    <button class="btn btn-primary" id="btn-action">Tiếp tục</button>
+                    <span class="forgot-password" id="btn-forgot-password">Quên mật khẩu?</span>
+                </div>
+
+                <div class="divider" id="divider-text">hoặc</div>
+
+                <button class="btn btn-google" id="btn-google">
+                    <svg width="20" height="20" viewBox="0 0 48 48">
+                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+                    </svg>
+                    Tiếp tục với Google
+                </button>
+
+                <div class="toggle-container" id="toggle-footer">
+                    <span id="toggle-text-prefix" style="color: var(--text-main); font-weight: normal; cursor: default;">Chưa có tài khoản?</span> 
+                    <span id="toggle-form">Tạo ID mới</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+        import { 
+            getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, 
+            sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAyfHC7F7-q2g6Ciw59BKWbYifFK6VPuWM",
+            authDomain: "cd-social.firebaseapp.com",
+            projectId: "cd-social",
+            storageBucket: "cd-social.firebasestorage.app",
+            messagingSenderId: "22843025332",
+            appId: "1:22843025332:web:c356bed841ba86afd634e1"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const googleProvider = new GoogleAuthProvider();
+
+        // ⚠️ ĐIỀN PUBLIC KEY CỦA EMAILJS VÀO ĐÂY LÁT NỮA
+        emailjs.init("XS6YcSyUmIquSXY6L");
+
+        // Trạng thái Form
+        let isLogin = true;
+        let isOtpSent = false;
+        let generatedOTP = ""; // Chứa mã OTP
+
+        // Elements
+        const formTitle = document.getElementById('form-title');
+        const btnBackLogin = document.getElementById('btn-back-login');
+        const headerIcon = document.getElementById('header-icon');
+        const formDetails = document.getElementById('form-details');
+        const otpGroup = document.getElementById('otp-group');
+        
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirm-password');
+        const emailOtpInput = document.getElementById('email-otp');
+        const passwordStrength = document.getElementById('password-strength');
+        const matchHint = document.getElementById('match-hint');
+        
+        const btnAction = document.getElementById('btn-action');
+        const btnForgotPassword = document.getElementById('btn-forgot-password');
+        const registerOnlyFields = document.querySelectorAll('.register-only');
+        const toggleFormBtn = document.getElementById('toggle-form');
+        const togglePrefix = document.getElementById('toggle-text-prefix');
+
+        function showIOSAlert(title, text, icon = 'error') {
+            Swal.fire({ title: title, text: text, icon: icon, confirmButtonText: 'Đóng' });
+        }
+
+        // HÀM CHUYỂN ĐỔI GIAO DIỆN CHUNG
+        function updateUIState() {
+            // Reset toàn bộ input & state
+            emailInput.value = ''; passwordInput.value = ''; confirmPasswordInput.value = ''; emailOtpInput.value = '';
+            emailInput.disabled = false; passwordInput.disabled = false; confirmPasswordInput.disabled = false;
+            
+            isOtpSent = false;
+            generatedOTP = "";
+            otpGroup.style.display = 'none';
+            formDetails.style.display = 'block';
+            
+            // Hiệu ứng scale mượt
+            const card = document.querySelector('.auth-card');
+            card.style.transform = 'scale(0.98)';
+            setTimeout(() => card.style.transform = 'scale(1)', 150);
+
+            if (isLogin) {
+                // UI ĐĂNG NHẬP
+                btnBackLogin.classList.remove('show');
+                formTitle.innerText = "Đăng nhập tài khoản";
+                btnAction.innerText = "Tiếp tục";
+                btnForgotPassword.style.display = "inline-block";
+                passwordStrength.style.display = "none";
+                registerOnlyFields.forEach(el => el.style.display = 'none');
+                
+                togglePrefix.innerText = "Chưa có tài khoản?"; toggleFormBtn.innerText = "Tạo ID mới";
+                headerIcon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
+            } else {
+                // UI ĐĂNG KÝ (Bước nhập thông tin)
+                btnBackLogin.classList.add('show');
+                formTitle.innerText = "Tạo CD ID";
+                btnAction.innerText = "Nhận mã xác thực qua Email"; // Thay đổi luồng
+                btnForgotPassword.style.display = "none";
+                passwordStrength.style.display = "block";
+                registerOnlyFields.forEach(el => el.style.display = 'block');
+                
+                togglePrefix.innerText = "Đã có tài khoản?"; toggleFormBtn.innerText = "Đăng nhập";
+                headerIcon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>`;
+            }
+        }
+
+        // Bắt sự kiện chuyển đổi qua lại
+        toggleFormBtn.addEventListener('click', () => { isLogin = !isLogin; updateUIState(); });
+        
+        btnBackLogin.addEventListener('click', () => {
+            if (!isLogin && isOtpSent) {
+                // Đang ở bước nhập mã OTP -> Quay lại bước sửa Email
+                isOtpSent = false;
+                otpGroup.style.display = 'none';
+                formDetails.style.display = 'block';
+                emailInput.disabled = false; passwordInput.disabled = false; confirmPasswordInput.disabled = false;
+                btnAction.innerText = "Nhận mã xác thực qua Email";
+            } else if (!isLogin && !isOtpSent) {
+                // Đang ở bước điền form Đăng ký -> Về màn Đăng nhập
+                isLogin = true;
+                updateUIState();
+            }
+        });
+
+        // Kiểm tra tính hợp lệ của mật khẩu
+        let isPasswordStrong = false;
+        passwordInput.addEventListener('input', () => {
+            if (isLogin) return;
+            const val = passwordInput.value;
+            const hasLetter = /[a-zA-Z]/.test(val);
+            const hasNumber = /[0-9]/.test(val);
+            const isLongEnough = val.length >= 6;
+
+            passwordStrength.style.display = "block";
+            if (val.length === 0) {
+                passwordStrength.style.display = "none";
+                isPasswordStrong = false;
+            } else if (hasLetter && hasNumber && isLongEnough) {
+                passwordStrength.innerHTML = "Bảo mật: Mạnh";
+                passwordStrength.className = "password-hint hint-strong";
+                isPasswordStrong = true;
+            } else {
+                passwordStrength.innerHTML = "Cần tối thiểu 6 ký tự, gồm chữ và số";
+                passwordStrength.className = "password-hint hint-weak";
+                isPasswordStrong = false;
+            }
+            checkPasswordMatch();
+        });
+
+        function checkPasswordMatch() {
+            if (isLogin || confirmPasswordInput.value.length === 0) { matchHint.style.display = "none"; return; }
+            matchHint.style.display = "block";
+            if (passwordInput.value === confirmPasswordInput.value) {
+                matchHint.innerHTML = "Mật khẩu trùng khớp";
+                matchHint.className = "password-hint hint-strong";
+            } else {
+                matchHint.innerHTML = "Mật khẩu chưa khớp";
+                matchHint.className = "password-hint hint-weak";
+            }
+        }
+        confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+
+        // =====================================
+        // XỬ LÝ NÚT ACTION CHÍNH (LOGIC EMAILJS)
+        // =====================================
+        btnAction.addEventListener('click', () => {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            if (!isLogin) { 
+                // ==========================
+                // LUỒNG ĐĂNG KÝ
+                // ==========================
+                if (!isOtpSent) {
+                    // BƯỚC 1: NHẬP XONG THÔNG TIN, BẤM "GỬI MÃ"
+                    if (!email || !password) { showIOSAlert('Thiếu thông tin', 'Vui lòng cung cấp đầy đủ Email và Mật khẩu.', 'warning'); return; }
+                    if (!isPasswordStrong) { showIOSAlert('Bảo mật yếu', 'Mật khẩu cần ít nhất 6 ký tự gồm chữ và số.', 'warning'); return; }
+                    if (password !== confirmPasswordInput.value) { showIOSAlert('Không khớp', 'Mật khẩu nhập lại không chính xác.', 'error'); return; }
+
+                    btnAction.innerHTML = '<span style="opacity:0.7">Đang gửi mã...</span>';
+                    btnAction.disabled = true;
+
+                    // Sinh mã OTP ngẫu nhiên 6 số
+                    generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+
+                    const templateParams = { 
+                        to_email: email, 
+                        otp_code: generatedOTP 
+                    };
+
+                    // ⚠️ ĐIỀN SERVICE_ID VÀ TEMPLATE_ID CỦA BẠN VÀO ĐÂY LÁT NỮA
+                    emailjs.send('service_b86e6ii', 'template_1x9i9tk', templateParams)
+                        .then(function(response) {
+                            isOtpSent = true;
+
+                            // Chuyển UI sang màn nhập mã OTP
+                            formDetails.style.display = 'none';
+                            otpGroup.style.display = 'block';
+                            emailInput.disabled = true; passwordInput.disabled = true; confirmPasswordInput.disabled = true;
+                            
+                            btnAction.innerText = "Xác nhận & Đăng ký";
+                            btnAction.disabled = false;
+
+                            Swal.fire({ 
+                                title: 'Đã gửi mã!', 
+                                text: 'Kiểm tra hộp thư Email (hoặc thư rác) để lấy mã OTP.', 
+                                icon: 'success' 
+                            });
+                        }, function(error) {
+                            btnAction.innerText = "Nhận mã xác thực qua Email"; 
+                            btnAction.disabled = false;
+                            showIOSAlert('Lỗi gửi Mail', 'Hãy kiểm tra lại cấu hình EmailJS của bạn.', 'error');
+                            console.error("Lỗi EmailJS:", error);
+                        });
+
+                } else {
+                    // BƯỚC 2: NHẬP MÃ OTP XONG, BẤM "XÁC NHẬN & ĐĂNG KÝ"
+                    const userOtp = emailOtpInput.value.trim();
+                    if (userOtp.length < 6) { showIOSAlert('Lỗi', 'Vui lòng nhập đủ 6 số OTP.', 'warning'); return; }
+
+                    // Kiểm tra mã OTP
+                    if (userOtp !== generatedOTP) {
+                        showIOSAlert('Mã không hợp lệ', 'Mã xác thực bạn nhập chưa đúng. Vui lòng thử lại.', 'error');
+                        return;
+                    }
+
+                    // MÃ ĐÚNG -> Tạo tài khoản Firebase thực sự
+                    btnAction.innerHTML = '<span style="opacity:0.7">Đang tạo tài khoản...</span>';
+                    btnAction.disabled = true;
+
+                    createUserWithEmailAndPassword(auth, email, password)
+                        .then((userCredential) => {
+                            // Thành công, vì đã xác thực OTP nên cho vào thẳng main.html
+                            Swal.fire({ title: 'Hoàn tất', text: 'Tài khoản đã được tạo thành công!', icon: 'success', showConfirmButton: false, timer: 1500 })
+                                .then(() => window.location.href = "main.html");
+                        }).catch((error) => {
+                            btnAction.innerText = "Xác nhận & Đăng ký"; btnAction.disabled = false;
+                            showIOSAlert('Lỗi', error.code === 'auth/email-already-in-use' ? 'Email này đã tồn tại trong hệ thống.' : error.message, 'error');
+                        });
+                }
+            } else { 
+                // ==========================
+                // LUỒNG ĐĂNG NHẬP
+                // ==========================
+                if (!email || !password) { showIOSAlert('Thiếu thông tin', 'Vui lòng cung cấp đầy đủ Email và Mật khẩu.', 'warning'); return; }
+                
+                btnAction.innerHTML = '<span style="opacity:0.7">Đang xác thực...</span>';
+                btnAction.disabled = true;
+
+                signInWithEmailAndPassword(auth, email, password)
+                    .then((userCredential) => {
+                        window.location.href = "main.html";
+                    }).catch(() => {
+                        btnAction.innerText = "Tiếp tục"; btnAction.disabled = false;
+                        showIOSAlert('Xác thực thất bại', 'Sai Email hoặc Mật khẩu.', 'error');
+                    });
+            }
+        });
+
+        // Quên Mật khẩu & Google
+        btnForgotPassword.addEventListener('click', () => {
+            const email = emailInput.value.trim();
+            if (!email) return showIOSAlert('Lấy lại mật khẩu', 'Vui lòng nhập Email của bạn vào ô trên.', 'question');
+            sendPasswordResetEmail(auth, email).then(() => showIOSAlert('Đã gửi', 'Đã gửi hướng dẫn khôi phục qua Email.', 'success'))
+                .catch(() => showIOSAlert('Không hợp lệ', 'Không tìm thấy Email trong hệ thống.', 'error'));
+        });
+
+        document.getElementById('btn-google').addEventListener('click', () => {
+            signInWithPopup(auth, googleProvider).then(() => window.location.href = "main.html")
+                .catch(() => showIOSAlert('Đã hủy', 'Đăng nhập Google bị hủy.', 'error'));
+        });
+
+        onAuthStateChanged(auth, (user) => { if (user && isLogin) window.location.href = "main.html"; });
+    </script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+/* === APPLE SYSTEM VARIABLES === */
+:root {
+    --bg-color: #f2f2f7;
+    --card-bg: #ffffff;
+    --primary: #007aff;
+    --primary-hover: #0062cc;
+    --text-main: #1d1d1f;
+    --text-muted: #86868b;
+    --border-color: rgba(0, 0, 0, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --danger: #ff3b30;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { background-color: var(--bg-color); color: var(--text-main); min-height: 100vh; overflow-y: scroll; padding-top: 60px; }
+button { cursor: pointer; border: none; outline: none; font-family: inherit; }
+
+/* === TÙY CHỈNH THANH CUỘN (SCROLLBAR) === */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.2); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.4); }
+
+/* === 1. NAVBAR (FROSTED GLASS) === */
+.navbar { position: fixed; top: 0; left: 0; width: 100%; height: 60px; background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; padding: 0 20px; z-index: 100; }
+.nav-left { display: flex; align-items: center; gap: 15px; width: 300px; position: relative;}
+.logo { width: 42px; height: 42px; border-radius: 12px; background: var(--primary); color: white; font-weight: 800; font-size: 22px; display: flex; justify-content: center; align-items: center; cursor: pointer; letter-spacing: -1px;}
+.search-bar { background: rgba(0,0,0,0.05); border-radius: 20px; padding: 0 16px; height: 40px; display: flex; align-items: center; gap: 8px; flex: 1; }
+.search-bar input { border: none; background: transparent; outline: none; width: 100%; font-size: 15px; color: var(--text-main); }
+.nav-center { display: flex; gap: 15px; height: 100%; align-items: center; justify-content: center; flex: 1;}
+.nav-tab { width: 100px; height: 48px; border-radius: 14px; display: flex; justify-content: center; align-items: center; color: var(--text-muted); cursor: pointer; transition: 0.2s; position: relative; }
+.nav-tab:hover { background: rgba(0,0,0,0.04); }
+.nav-tab.active { color: var(--primary); }
+.nav-tab.active::after { content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); width: 40px; height: 4px; background: var(--primary); border-radius: 4px 4px 0 0; }
+.nav-right { display: flex; align-items: center; gap: 12px; width: 300px; justify-content: flex-end; }
+.icon-btn { width: 42px; height: 42px; border-radius: 50%; background: rgba(0,0,0,0.05); display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.2s; color: var(--text-main); }
+.icon-btn:hover { background: rgba(0,0,0,0.1); }
+.avatar { width: 42px; height: 42px; border-radius: 50%; background-color: #e5e5ea; background-size: cover; background-position: center; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05); flex-shrink: 0;}
+.mobile-only-tabs { display: none; }
+
+/* === 2. FLOATING BOTTOM TAB (MOBILE) === */
+.bottom-tab-bar { display: none; position: fixed; bottom: 20px; left: 16px; right: 16px; height: 65px; background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-radius: 35px; border: 1px solid rgba(255,255,255,0.4); z-index: 100; justify-content: space-around; align-items: center; padding: 0 10px;}
+.bot-tab-item { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 25px; color: var(--text-muted); cursor: pointer; transition: 0.3s;}
+.bot-tab-item.active { color: var(--primary); background: rgba(0, 122, 255, 0.1); }
+
+/* === 3. MESSENGER OVERLAY & FLOATING CHAT === */
+.messenger-panel { position: fixed; top: 60px; right: -380px; width: 360px; height: calc(100vh - 60px); background: var(--glass-bg); backdrop-filter: blur(30px); border-left: 1px solid var(--border-color); box-shadow: -10px 0 30px rgba(0,0,0,0.05); z-index: 99; transition: right 0.4s ease; display: flex; flex-direction: column; }
+.messenger-panel.open { right: 0; }
+.msg-header { padding: 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color);}
+.msg-header h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.5px;}
+.msg-close { width: 32px; height: 32px; border-radius: 16px; background: rgba(0,0,0,0.05); display: flex; justify-content: center; align-items: center; cursor: pointer; font-weight: bold;}
+.msg-list { flex: 1; overflow-y: auto; padding: 10px; }
+.msg-contact { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 14px; cursor: pointer; transition: 0.2s;}
+.msg-contact:hover { background: rgba(0,0,0,0.04); }
+
+.floating-chat { 
+    position: fixed; bottom: 20px; right: 20px; 
+    width: 360px; height: 520px; 
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 24px; 
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12); 
+    z-index: 1000; display: none; flex-direction: column; overflow: hidden;
+}
+.floating-chat .chat-header { padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,0,0,0.05); background: rgba(255,255,255,0.2); }
+.floating-chat .chat-header #chat-friend-name { font-size: 17px; font-weight: 700; color: #000; letter-spacing: -0.4px; }
+.chat-close-btn { width: 28px; height: 28px; border-radius: 50%; background: rgba(0,0,0,0.05); color: #000; display: flex; justify-content: center; align-items: center; font-size: 14px; cursor: pointer; }
+.floating-chat .chat-messages { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 6px; background: rgba(242, 242, 247, 0.5); }
+
+.msg-wrapper { display: flex; flex-direction: column; margin-bottom: 4px; position: relative; }
+.msg-row { display: flex; align-items: center; gap: 8px; max-width: 100%; position: relative;}
+.msg-row.mine { flex-direction: row-reverse; }
+.bubble { max-width: 75%; padding: 10px 16px; font-size: 15px; line-height: 1.4; word-wrap: break-word; position: relative; transition: 0.2s;}
+.bubble-mine { background: #007aff; color: white; border-radius: 20px 20px 4px 20px; }
+.bubble-theirs { background: #ffffff; color: #000; border-radius: 20px 20px 20px 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+
+/* ẨN NÚT ACTION CŨ VÌ ĐÃ CÓ MENU CHẠM CHUẨN APP */
+.msg-actions { display: none !important; }
+
+.msg-reply-block { font-size: 13px; padding: 8px 12px; border-radius: 12px; margin-bottom: 8px; background: rgba(0,0,0,0.05); border-left: 3px solid rgba(0,0,0,0.2); display: block; width: 100%; }
+.bubble-mine .msg-reply-block { background: rgba(255,255,255,0.15); border-left-color: rgba(255,255,255,0.5); color: #f2f2f7; }
+.msg-reply-block strong { display: block; font-size: 11px; margin-bottom: 2px; text-transform: uppercase; opacity: 0.8; }
+
+.reply-input-banner { display: none; padding: 12px 20px; background: rgba(255,255,255,0.9); border-top: 1px solid rgba(0,0,0,0.05); font-size: 13px; justify-content: space-between; align-items: center; animation: slideUp 0.3s ease; }
+.reply-input-banner.active { display: flex; }
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.chat-input-area { padding: 12px 16px 20px; background: #fff; display: flex; gap: 12px; align-items: center; border-top: 1px solid rgba(0,0,0,0.05); }
+.chat-input-area input { flex: 1; background: #f2f2f7; border: none; padding: 12px 16px; border-radius: 22px; outline: none; font-size: 16px; }
+.chat-send { color: #007aff; font-weight: 700; cursor: pointer; padding: 5px; }
+
+/* === CSS CHO BẢNG TÙY CHỌN TIN NHẮN (BOTTOM SHEET) === */
+.ios-bottom-sheet {
+    border-radius: 24px 24px 0 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    padding-bottom: env(safe-area-inset-bottom, 20px) !important; /* Tránh viền dưới của iPhone */
+    animation: slideUpSheet 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+@keyframes slideUpSheet {
+    from { transform: translateY(100%); opacity: 0.5;}
+    to { transform: translateY(0); opacity: 1;}
+}
+
+/* === 4. COMMON COMPONENTS === */
+.view-section { display: none; width: 100%; animation: fadeIn 0.4s ease; margin: 0 auto; }
+.view-section.active { display: flex; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.card { background: var(--card-bg); border-radius: 18px; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.04); margin-bottom: 20px; overflow: hidden;}
+.btn-main { background: var(--primary); color: white; padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 15px; transition: 0.2s; border: none;}
+.btn-main:hover { background: var(--primary-hover); transform: scale(0.98);}
+.btn-sub { background: rgba(0,0,0,0.05); color: var(--text-main); padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 15px; transition: 0.2s; border: none;}
+.btn-sub:hover { background: rgba(0,0,0,0.1); }
+.btn-danger { background: rgba(255,59,48,0.1); color: var(--danger); padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 15px;}
+
+/* --- POST CARD COMPONENT --- */
+.post-card { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+.post-header { display: flex; justify-content: space-between; align-items: center; }
+.post-author { display: flex; gap: 12px; align-items: center; }
+.author-name { font-weight: 700; font-size: 16px; color: var(--text-main); cursor: pointer; letter-spacing: -0.3px;}
+.post-meta { font-size: 13px; color: var(--text-muted); margin-top: 2px;}
+.post-text { font-size: 15px; line-height: 1.5; color: var(--text-main); white-space: pre-wrap;}
+.post-img { width: calc(100% + 40px); margin: 0 -20px; max-height: 500px; object-fit: cover; }
+.post-video { width: calc(100% + 40px); margin: 0 -20px; max-height: 500px; background: #000; object-fit: contain; display: block; outline: none; border: none; }
+.post-stats { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-muted); padding-bottom: 12px; border-bottom: 1px solid var(--border-color);}
+.post-actions { display: flex; padding-top: 8px; gap: 8px;}
+.action-btn { flex: 1; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 10px 0; border-radius: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: 0.2s;}
+.action-btn:hover { background: rgba(0,0,0,0.04); }
+.action-btn.liked { color: var(--danger); }
+
+/* KHU VỰC BÌNH LUẬN */
+.comments-area { display: none; margin-top: 15px; background: rgba(118, 118, 128, 0.05); border-radius: 18px; padding: 16px; }
+.cmt-item { display: flex; gap: 12px; margin-bottom: 18px; }
+.cmt-avatar { width: 36px; height: 36px; border-radius: 50%; background-size: cover; background-position: center; cursor: pointer; flex-shrink: 0; border: 0.5px solid var(--border-color); }
+.cmt-content-wrapper { flex: 1; }
+.cmt-bubble { background: var(--card-bg); padding: 10px 14px; border-radius: 18px; display: inline-block; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 0.5px solid rgba(0,0,0,0.02); }
+.cmt-name { font-weight: 600; font-size: 14px; margin-bottom: 3px; cursor: pointer; color: var(--text-main); }
+.cmt-text { font-size: 15px; line-height: 1.4; color: var(--text-main); word-wrap: break-word;}
+.cmt-actions { display: flex; gap: 16px; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-top: 6px; padding-left: 12px; }
+.cmt-action-btn { cursor: pointer; transition: 0.2s; }
+.cmt-action-btn:hover, .cmt-action-btn.active { color: var(--primary); }
+.cmt-action-btn.danger:hover { color: var(--danger); }
+.cmt-input-box { display: flex; gap: 12px; align-items: center; margin-top: 10px; border-top: 0.5px solid var(--border-color); padding-top: 15px; }
+.cmt-input-box input { flex: 1; background: var(--card-bg); border: 0.5px solid var(--border-color); padding: 12px 16px; border-radius: 20px; outline: none; font-size: 15px; box-shadow: inset 0 1px 2px rgba(0,0,0,0.02); transition: 0.2s; }
+.cmt-input-box input:focus { border-color: var(--primary); }
+.btn-send-cmt { color: var(--primary); font-weight: 600; cursor: pointer; padding: 5px; font-size: 15px;}
+
+/* === 5. VIEW: BẢNG TIN (FEED) === */
+#view-feed { justify-content: space-between; padding: 24px 0;}
+.feed-left, .feed-right { width: 280px; position: sticky; top: 84px; height: calc(100vh - 84px); overflow-y: auto; padding: 0 10px;}
+.feed-main { flex: 1; max-width: 600px; margin: 0 auto; display: flex; flex-direction: column;}
+.menu-item { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 14px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.2s; color: var(--text-main);}
+.menu-item:hover, .menu-item.active { background: var(--card-bg); box-shadow: var(--shadow-sm); }
+.menu-item.active { color: var(--primary); }
+.menu-icon { width: 36px; height: 36px; background: rgba(0,0,0,0.05); border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 18px;}
+.menu-item.active .menu-icon { background: rgba(0, 122, 255, 0.1); }
+.create-post { padding: 20px; display: flex; gap: 15px; align-items: center; cursor: pointer; transition: 0.2s;}
+.create-post:hover { box-shadow: var(--shadow-md); }
+.create-input { flex: 1; height: 46px; background: var(--bg-color); border-radius: 23px; display: flex; align-items: center; padding: 0 20px; color: var(--text-muted); font-size: 16px;}
+
+/* === 6. VIEW: BẠN BÈ (FRIENDS) === */
+#view-friends { padding: 24px; gap: 24px;}
+.friends-sidebar { width: 300px; background: var(--card-bg); border-radius: 18px; padding: 20px; box-shadow: var(--shadow-sm); height: fit-content; position: sticky; top: 84px;}
+.friends-main { flex: 1; }
+.friends-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; margin-top: 20px;}
+
+/* === 7. VIEW: TRANG CÁ NHÂN (PROFILE) === */
+#view-profile { flex-direction: column; background: transparent; padding-bottom: 40px;}
+.profile-header { background: var(--card-bg); border-radius: 0 0 24px 24px; box-shadow: var(--shadow-sm); overflow: hidden; position: relative; margin-bottom: 24px;}
+.cover-photo { width: 100%; height: 350px; background: #d1d1d6; background-size: cover; background-position: center; position: relative;}
+.btn-edit-cover { position: absolute; z-index: 2; bottom: 20px; right: 20px; background: rgba(255,255,255,0.9); backdrop-filter: blur(10px); padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 14px;}
+.profile-info { display: flex; padding: 0 40px 20px; margin-top: -50px; position: relative; align-items: flex-end;}
+.profile-avatar { width: 150px; height: 150px; border-radius: 50%; border: 5px solid var(--card-bg); background: #e5e5ea; background-size: cover; background-position: center; position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 2;}
+.btn-edit-avatar { position: absolute; bottom: 5px; right: 5px; width: 38px; height: 38px; border-radius: 50%; background: var(--card-bg); box-shadow: var(--shadow-sm); display: flex; justify-content: center; align-items: center; border: 1px solid var(--border-color);}
+.profile-text { flex: 1; padding-left: 24px; padding-bottom: 10px;}
+.profile-text h1 { font-size: 32px; font-weight: 800; letter-spacing: -1px; margin-bottom: 4px;}
+.profile-action-area { display: flex; gap: 10px; padding-bottom: 15px;}
+.profile-tabs { display: flex; padding: 0 20px; border-top: 1px solid var(--border-color); gap: 10px; overflow-x: auto;}
+.p-tab { padding: 18px 10px; font-weight: 600; color: var(--text-muted); cursor: pointer; position: relative;}
+.p-tab.active { color: var(--primary); }
+.p-tab.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: var(--primary); border-radius: 3px 3px 0 0;}
+
+.profile-body { display: flex; gap: 24px; padding: 0 20px; max-width: 1100px; margin: 0 auto; width: 100%;}
+.p-content { display: none; width: 100%; gap: 24px; animation: fadeIn 0.3s ease;}
+.p-content.active { display: flex; }
+.p-left { width: 340px; display: flex; flex-direction: column; gap: 16px;}
+.p-right { flex: 1; display: flex; flex-direction: column; gap: 16px;}
+.about-row { display: flex; gap: 15px; margin-bottom: 16px; align-items: flex-start;}
+.about-icon { font-size: 20px; width: 24px;}
+
+/* === 8. iOS MODALS === */
+div:where(.swal2-container) div:where(.swal2-popup) { border-radius: 24px !important; background: rgba(255, 255, 255, 0.9) !important; backdrop-filter: blur(20px) !important; box-shadow: 0 20px 40px rgba(0,0,0,0.15) !important; font-family: -apple-system, sans-serif !important; }
+.ios-textarea { min-height: 120px; border: none; resize: none; font-size: 20px; outline: none; background: transparent; margin-bottom: 15px;}
+#page-loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-color); z-index: 9999; display: flex; justify-content: center; align-items: center; font-size: 24px; font-weight: 800; color: var(--primary); }
+
+.ios-create-post-popup { border-radius: 24px !important; padding: 0 0 15px 0 !important; width: 500px !important; overflow: hidden; }
+.ios-create-post-title { font-size: 18px !important; font-weight: 700 !important; border-bottom: 0.5px solid var(--border-color); padding: 15px !important; margin: 0 0 15px 0 !important; background: rgba(255,255,255,0.5); }
+.swal2-html-container { margin: 0 20px !important; }
+.create-post-header { display: flex; align-items: center; margin-bottom: 15px; text-align: left; }
+.create-post-user { display: flex; align-items: center; gap: 12px; }
+.create-post-user .avatar { border: none; width: 44px; height: 44px; }
+.create-post-user .name { font-weight: 600; font-size: 16px; color: var(--text-main); }
+.create-post-addons { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border: 0.5px solid var(--border-color); border-radius: 14px; margin-bottom: 10px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.02); }
+.create-post-addons span { font-size: 15px; font-weight: 600; color: var(--text-main); }
+.addon-icons { display: flex; gap: 15px; align-items: center; }
+.addon-icons svg { cursor: pointer; transition: 0.2s; }
+.addon-icons svg:hover { transform: scale(1.1); }
+
+/* === 9. STYLE CHO LINK BẤM ĐƯỢC === */
+.text-link { color: inherit; text-decoration: underline; font-weight: 600; word-break: break-all; transition: 0.2s; }
+.text-link:hover { opacity: 0.7; }
+
+/* === 10. TÙY CHỈNH THEME & HÌNH NỀN CHAT === */
+.floating-chat { --chat-primary: #007AFF; --chat-text-on-primary: #ffffff; --chat-safe-text: #007AFF; }
+.bubble-mine { background: var(--chat-primary) !important; color: var(--chat-text-on-primary) !important; }
+.bubble-mine .msg-reply-block { background: rgba(0,0,0,0.15) !important; border-left-color: var(--chat-text-on-primary) !important; color: var(--chat-text-on-primary) !important; }
+.chat-send { color: var(--chat-safe-text) !important; }
+.reply-input-banner { border-left: 3px solid var(--chat-safe-text) !important; }
+#reply-banner-name { color: var(--chat-safe-text) !important; }
+.chat-messages { background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; background-color: #f2f2f7; }
+
+/* === 11. VIEW: NHÓM (GROUPS) - KỶ NGUYÊN KÍNH MỜ (VISION OS / iOS 26 GLASSMORPHISM) === */
+#view-groups { 
+    flex-direction: column; padding: 0; background: transparent; 
+    width: 100%; min-height: 100vh; position: relative; overflow: hidden;
+}
+#view-groups::before { 
+    content: ''; position: fixed; top: 15%; left: 5%; width: 400px; height: 400px; 
+    background: #007aff; border-radius: 50%; filter: blur(140px); opacity: 0.15; z-index: -1; pointer-events: none;
+}
+#view-groups::after { 
+    content: ''; position: fixed; bottom: 10%; right: 5%; width: 500px; height: 500px; 
+    background: #ff3b30; border-radius: 50%; filter: blur(160px); opacity: 0.12; z-index: -1; pointer-events: none;
+}
+
+.groups-grid-container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+.groups-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; margin-top: 15px; }
+
+.g-card { 
+    background: rgba(255, 255, 255, 0.45); backdrop-filter: blur(35px) saturate(200%);
+    -webkit-backdrop-filter: blur(35px) saturate(200%); border-radius: 32px; 
+    overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.05), inset 0 1px 0 rgba(255,255,255,0.8); 
+    border: 1px solid rgba(255, 255, 255, 0.5); display: flex; flex-direction: column; 
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); cursor: pointer;
+}
+.g-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 25px 45px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,1); background: rgba(255, 255, 255, 0.6); }
+
+.g-card-cover { width: calc(100% - 24px); margin: 12px; height: 160px; border-radius: 22px; background-size: cover; background-position: center; position: relative; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+.g-card-info { padding: 5px 20px 24px 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+
+.fb-group-header-wrapper { 
+    background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(45px) saturate(200%);
+    -webkit-backdrop-filter: blur(45px) saturate(200%); width: 100%; 
+    box-shadow: 0 15px 40px rgba(0,0,0,0.06), inset 0 -1px 0 rgba(255,255,255,0.6); 
+    position: relative; z-index: 10; margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.4);
+    border-radius: 0 0 44px 44px; padding-bottom: 10px;
+}
+.fb-group-cover { width: calc(100% - 40px); max-width: 1050px; margin: 20px auto 0; height: 350px; border-radius: 32px; background-size: cover; background-position: center; position: relative; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
+.fb-group-info-bar { max-width: 1050px; margin: 0 auto; padding: 25px 20px; display: flex; justify-content: space-between; align-items: flex-end; }
+.fb-group-tabs { max-width: 1050px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 12px; border-top: none;}
+.fb-g-tab { padding: 12px 24px; font-weight: 700; color: var(--text-muted); cursor: pointer; border-radius: 100px; transition: 0.3s; background: rgba(0,0,0,0.03); border-bottom: none; }
+.fb-g-tab.active { color: #fff; background: var(--primary); box-shadow: 0 6px 20px rgba(0, 122, 255, 0.35); }
+.fb-g-tab:hover:not(.active) { background: rgba(0,0,0,0.06); color: var(--text-main); }
+.fb-group-body { max-width: 740px; margin: 0 auto; padding: 0 20px; width: 100%; display: flex; flex-direction: column; gap: 24px; padding-bottom: 100px;}
+.member-request-item { display: flex; align-items: center; justify-content: space-between; padding: 16px; background: rgba(255,255,255,0.6); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.5); border-radius: 24px; margin-bottom: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+
+/* === 12. CSS CHO FORM NHẬP LIỆU (iOS STYLE) === */
+.ios-input {
+    width: 100%; padding: 14px 16px; border-radius: 14px;
+    border: 1.5px solid rgba(0, 0, 0, 0.1); background: #ffffff;
+    outline: none; font-size: 16px; font-family: inherit;
+    color: var(--text-main); transition: all 0.2s ease; box-sizing: border-box;
+}
+.ios-input::placeholder { color: var(--text-muted); }
+.ios-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15); }
+
+/* === 13. CSS CHO TRÌNH XEM ẢNH FULL MÀN HÌNH === */
+.custom-close-btn { color: #ffffff !important; font-size: 32px !important; outline: none !important; border: none !important; background: transparent !important; }
+.custom-close-btn:hover { color: var(--danger) !important; }
+.swal-full-img { max-height: 85vh; max-width: 90vw; object-fit: contain; border-radius: 12px; }
+
+/* === 14. SEARCH DROPDOWN === */
+.search-dropdown { position: absolute; top: 50px; left: 60px; width: 340px; background: var(--glass-bg); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); border: 1px solid var(--border-color); border-radius: 16px; box-shadow: var(--shadow-md); z-index: 1000; display: none; max-height: 450px; overflow-y: auto; padding: 10px; flex-direction: column; gap: 5px;}
+.search-item { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 10px; cursor: pointer; transition: 0.2s; }
+.search-item:hover { background: rgba(0,0,0,0.05); }
+
+/* === RESPONSIVE FIX === */
+@media (max-width: 1024px) {
+    .feed-right { display: none; }
+    #view-friends { flex-direction: column; }
+    .friends-sidebar { width: 100%; position: static; display: flex; overflow-x: auto; padding: 15px;}
+    .friends-sidebar h1 { display: none; }
+    .friend-menu-item { white-space: nowrap; }
+    .p-content.active { flex-direction: column; }
+    .p-left { width: 100%; }
+}
+@media (max-width: 768px) {
+    body { padding-top: 60px; padding-bottom: 90px; }
+    .navbar { padding: 0 16px; }
+    .nav-center { display: none; }
+    .nav-left .search-bar { display: none; }
+    .bottom-tab-bar { display: flex; }
+    .floating-chat { right: 0; width: 100%; height: 100%; border-radius: 0; bottom: 0; z-index: 110; }
+    .feed-left { display: none; }
+    .feed-main { padding: 10px; }
+    #view-friends { padding: 10px; }
+    .profile-header { border-radius: 0; margin-bottom: 10px;}
+    .profile-info { flex-direction: column; align-items: center; text-align: center; margin-top: -75px; padding: 0 15px 15px;}
+    .profile-text { padding-left: 0; padding-top: 10px;}
+    .profile-body { padding: 0 10px; }
+    .search-dropdown { left: 0; width: 100%; top: 60px; border-radius: 0 0 16px 16px; }
+    .fb-group-header-wrapper { border-radius: 0 0 24px 24px; }
+    .fb-group-cover { width: calc(100% - 20px); border-radius: 20px; height: 200px;}
+}
+/* === CSS CHO CHẤM ĐỎ THÔNG BÁO TIN NHẮN === */
+.badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--danger);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    min-width: 18px;
+    height: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 9px;
+    border: 2px solid var(--glass-bg); /* Tạo viền trắng tách biệt với icon */
+    pointer-events: none;
+    box-shadow: 0 2px 4px rgba(255,59,48,0.3);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
